@@ -568,8 +568,18 @@ map("n", "<leader>fc", function()
 	Snacks.picker.files({ cwd = vim.fn.stdpath("config") })
 end, { desc = "nvim config files" })
 map("n", "<leader>fd", function()
-	Snacks.picker.files({ cwd = vim.fn.stdpath("data") .. "/site/pack/core/opt/" })
-end, { desc = "nvim data files" })
+	Snacks.picker.files({
+		cwd = vim.fn.expand("~/Downloads"),
+		matcher = { sort_empty = true },
+		sort = { fields = { "birth_sec:desc", "birth_nsec:desc", "file" } },
+		transform = function(item)
+			local stat = vim.uv.fs_stat(Snacks.picker.util.path(item))
+			local birth = stat and stat.birthtime
+			item.birth_sec = birth and birth.sec or -math.huge
+			item.birth_nsec = birth and birth.nsec or 0
+		end,
+	})
+end, { desc = "Downloads (newest created first)" })
 map("n", "<leader>f.", function()
 	Snacks.picker.files({ cwd = vim.fn.expand("~/dotfiles") })
 end, { desc = "dots" })
