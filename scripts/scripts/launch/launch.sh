@@ -1,6 +1,7 @@
 #!/bin/zsh
 
 choices="open file: PDF
+open folder: Downloads
 system settings: Switch input source
 system settings: Use MacBook microphone
 yabai: Toggle service
@@ -22,6 +23,8 @@ selection=$(echo "$choices" | choose)
 case "$selection" in
     "open file: PDF")
         exec "${0:A:h}/readpdf.sh" ;;
+    "open folder: Downloads")
+        open -a Finder "$HOME/Downloads" ;;
     "system settings: Switch input source")
         osascript -e 'tell application "System Events" to key code 49 using {control down, option down}' ;;
     "system settings: Use MacBook microphone")
