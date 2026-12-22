@@ -1,3 +1,19 @@
+local downloads = Url(os.getenv("HOME") .. "/Downloads")
+
+ps.sub("ind-sort", function(sort)
+	local in_downloads = cx.active.current.cwd == downloads
+	if in_downloads then
+		sort.by = "btime"
+		sort.reverse = true
+		sort.dir_first = false
+	else
+		sort.by = rt.mgr.sort_by
+		sort.reverse = rt.mgr.sort_reverse
+		sort.dir_first = rt.mgr.sort_dir_first
+	end
+	return sort
+end)
+
 function Linemode:size_and_mtime()
 	local time = math.floor(self._file.cha.mtime or 0)
 	if time == 0 then
